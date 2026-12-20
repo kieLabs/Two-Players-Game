@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://play.gamerkie.com/sitemap.xml
