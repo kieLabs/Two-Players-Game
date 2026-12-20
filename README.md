@@ -58,7 +58,7 @@ Do not use `next start` to preview an exported static site; `next start` is for 
 5. In the repository's Pages settings, set the custom domain to `play.gamerkie.com`. The included `public/CNAME` file is copied into the export.
 6. At your DNS provider, create the required CNAME record for `play` pointing to the GitHub Pages hostname for your repository owner. Configure HTTPS after GitHub verifies the domain.
 
-This repository is configured for a custom root domain, so it uses no GitHub project `basePath`. Keep the deployed URL at `https://play.gamerkie.com/`.
+The workflow builds with the repository's GitHub Pages project path, so the site works at `https://<owner>.github.io/<repository>/` even before a custom domain is configured. To use `https://play.gamerkie.com/`, set that custom domain in **Settings → Pages** and point its DNS records to GitHub Pages; the Pages site must report the custom domain as active.
 
 ## Main portal and canonical URLs
 

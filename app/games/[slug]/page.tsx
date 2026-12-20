@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import GameLauncher from '@/components/GameLauncher';
 import AdSlot from '@/components/AdSlot';
 import { descriptionForSEO, gameBySlug, games, relatedGames } from '@/lib/games';
+import { withBasePath } from '@/lib/site-path';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return games.map((game) => ({ slug: game.slug })); }
@@ -42,7 +43,7 @@ export default async function GamePost({ params }: { params: Promise<{ slug: str
   };
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: game.faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
   return <><div className="site-shell">
-    <header className="topbar"><div className="container topbar-inner"><a className="brand" href="/"><span className="brand-mark">G</span><span><span className="brand-name">Gamerkie Present</span><span className="brand-sub">Two Players Game · Volume 2</span></span></a><nav className="nav-links"><Link href="/">All Games</Link><Link href="/about/">About</Link><Link href="/contact/">Contact</Link><a className="button small" href="https://gamerkie.com/" target="_blank" rel="noreferrer">Main Portal ↗</a></nav></div></header>
+    <header className="topbar"><div className="container topbar-inner"><a className="brand" href={withBasePath('/')}><span className="brand-mark">G</span><span><span className="brand-name">Gamerkie Present</span><span className="brand-sub">Two Players Game · Volume 2</span></span></a><nav className="nav-links"><Link href="/">All Games</Link><Link href="/about/">About</Link><Link href="/contact/">Contact</Link><a className="button small" href="https://gamerkie.com/" target="_blank" rel="noreferrer">Main Portal ↗</a></nav></div></header>
     <main>
       <section className="container post-hero"><div className="breadcrumbs"><Link href="/">Home</Link> / <span>{game.category}</span> / {game.title}</div><div className="eyebrow">{game.category} · Game {String(game.id).padStart(2,'0')} of 50</div><h1>{game.title} — Play Free Online</h1><p>{description} Explore the rules, controls and practical tips below before starting a quick local match.</p></section>
       <section className="container post-layout">
