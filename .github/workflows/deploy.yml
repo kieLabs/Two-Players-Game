@@ -24,10 +24,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Configure GitHub Pages project path
-        run: echo "NEXT_PUBLIC_BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Verify catalog and SEO requirements
         run: npm test && npm run verify
       - name: Build static export
