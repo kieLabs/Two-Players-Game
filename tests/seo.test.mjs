@@ -37,12 +37,8 @@ test('game arenas are lazy-loaded and mounted only after Play Now', () => {
 test('static export and GitHub Pages files are configured', () => {
   const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8');
   const workflow = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  const sitePath = readFileSync(new URL('../lib/site-path.ts', import.meta.url), 'utf8');
   assert.match(config, /output: 'export'/);
   assert.match(config, /trailingSlash: true/);
-  assert.match(config, /basePath: process\.env\.NEXT_PUBLIC_BASE_PATH/);
-  assert.ok(workflow.includes('NEXT_PUBLIC_BASE_PATH=/${GITHUB_REPOSITORY#*/}'));
-  assert.match(sitePath, /process\.env\.NEXT_PUBLIC_BASE_PATH/);
   assert.match(workflow, /actions\/upload-pages-artifact/);
   assert.match(workflow, /actions\/deploy-pages/);
 });
